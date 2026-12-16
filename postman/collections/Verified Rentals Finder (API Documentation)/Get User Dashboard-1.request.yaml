@@ -1,0 +1,50 @@
+$kind: http-request
+name: Get User Dashboard
+description: |-
+  ### Purpose
+
+  This endpoint allows an authenticated user to access their dashboard.
+
+  ### HTTP Method
+
+  GET
+
+  ### Endpoint
+
+  /api/dashboard
+
+  ### Authentication
+
+  Required.
+
+  The request must include a valid JWT token using Bearer Token authentication.
+
+  To do this, copy the JWT token generated during login, click authorization (The third tab under the URL request), find and click on Bearer token and paste the JWT token where provided.
+
+  ### Request Body
+
+  None required.
+
+  ### Successful Response
+
+  200 OK
+
+  Returns:
+
+  - A welcome message.
+      
+  - Authenticated user's information, including user ID and role.
+      
+
+  ### Possible Error Responses
+
+  - 401 Unauthorized — No authentication token provided.
+      
+  - 401 Unauthorized — Token is invalid or expired.
+url: "{{baseUrl}}/api/dashboard"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{authToken}}"
+order: 3000

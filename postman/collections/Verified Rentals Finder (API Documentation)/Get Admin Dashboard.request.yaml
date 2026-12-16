@@ -1,0 +1,55 @@
+$kind: http-request
+description: |-
+  ### Purpose
+
+  This endpoint allows authorised administrators to access the Verified Rentals Finder admin dashboard.
+
+  ### HTTP Method
+
+  GET
+
+  ### Endpoint
+
+  /api/admin/dashboard
+
+  ### Authentication
+
+  Required.
+
+  A valid JWT authentication token must be provided using Bearer Token authentication.
+
+  ### Authorization
+
+  Admin role only.
+
+  Users with other roles, such as landlords and agents, are not permitted to access this endpoint.
+
+  ### Request Body
+
+  None required.
+
+  ### Successful Response
+
+  200 OK
+
+  Returns:
+
+  - Welcome message.
+      
+  - Authenticated administrator's information.
+      
+
+  ### Possible Error Responses
+
+  - 401 Unauthorized — No authentication token provided.
+      
+  - 401 Unauthorized — Token is invalid or expired.
+      
+  - 403 Forbidden — Authenticated user does not have administrator permissions.
+url: "{{baseUrl}}/api/admin/dashboard"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{authToken}}"
+order: 4000

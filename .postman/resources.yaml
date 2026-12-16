@@ -1,0 +1,12 @@
+# Use this workspace to collaborate
+workspace:
+  id: 932214bb-3324-4ab9-8726-f280f75a4441
+
+localResources:
+  specs:
+    - ../postman/specs/VERIFIED RENTALS FINDER/VERIFIED RENTALS FINDER.json
+    - ../postman/specs/VRF/VRF.yaml
+resourceNameMappings:
+  specs:
+    - ../postman/specs/VERIFIED RENTALS FINDER/VERIFIED RENTALS FINDER.json: VERIFIED RENTALS FINDER
+    - ../postman/specs/VRF/VRF.yaml: VRF

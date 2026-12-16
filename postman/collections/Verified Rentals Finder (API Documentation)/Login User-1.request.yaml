@@ -1,0 +1,77 @@
+$kind: http-request
+name: Login User
+description: |-
+  ### Purpose
+
+  This endpoint allows an existing user to log in to their Verified Rentals Finder account.
+
+  ### HTTP Method
+
+  POST
+
+  ### Endpoint
+
+  /api/auth/login
+
+  ### Request Body
+
+  The request must be sent in JSON format.
+
+  | Field | Type | Required |
+  | --- | --- | --- |
+  | email | String | Yes |
+  | password | String | Yes |
+
+  ### Authentication
+
+  Not required.
+
+  ### Successful Response
+
+  200 OK
+
+  Returns:
+
+  - Login success message.
+      
+  - JWT authentication token.
+      
+  - User ID.
+      
+  - Full name.
+      
+  - Email.
+      
+  - Phone number.
+      
+  - User role.
+      
+
+  ### Possible Error Responses
+
+  - 400 Bad Request — Email or password is missing.
+      
+  - 401 Unauthorized — Email or password is incorrect.
+      
+  - 500 Internal Server Error — An unexpected server error occurred.
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"zionnedet@verifiedrentals.com\",\r
+
+    \    \"password\": \"ZionnEdet@2026\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      const response = pm.response.json();
+
+      if (response.token) {
+          pm.collectionVariables.set("authToken", response.token);
+      }
+    language: text/javascript
+order: 2000

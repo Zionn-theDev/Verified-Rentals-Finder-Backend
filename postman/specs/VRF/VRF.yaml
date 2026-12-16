@@ -1,0 +1,312 @@
+openapi: 3.0.0
+info:
+  title: VRF
+  version: 1.0.0
+  description: |-
+    # Verified Rentals Finder API
+
+    ## Project Overview
+
+    This collection contains the currently implemented and tested backend API endpoints for the Verified Rentals Finder platform.
+
+    The backend is built with Node.js, Express.js and MongoDB.
+
+    ## Available Endpoints
+
+    ### 1\. User Registration
+
+    Allows landlords and agents to create accounts.
+
+    ### 2\. User Login
+
+    Authenticates registered users and returns a JWT authentication token.
+
+    ### 3\. User Dashboard
+
+    Allows authenticated users to access their dashboard.
+
+    ### 4\. Admin Dashboard
+
+    Restricts dashboard access to authenticated users with the admin role.
+
+    ## Authentication
+
+    Protected endpoints use JWT Bearer Token authentication.
+
+    The Login User request automatically captures the JWT token and stores it in the collection variable `authToken`.
+
+    ## Base URL
+
+    Development server:
+
+    [http://localhost:5000](http://localhost:5000)
+
+    The collection uses the `{{baseUrl}}` variable.
+
+    ## Important Notes
+
+    - This documentation covers only API endpoints currently built and implemented.
+        
+    - Features not yet implemented are not included.
+        
+    - The Admin Dashboard has been tested with a landlord account, which correctly receives a 403 Forbidden response.
+        
+    - A successful admin dashboard test is still pending.
+        
+    - The backend must be deployed or made accessible before other team members can test it.
+servers:
+  - url: '{{baseUrl}}'
+paths:
+  /api/auth/register:
+    post:
+      summary: Register User
+      responses: {}
+      description: |-
+        ### Purpose
+
+        This endpoint allows a landlord or property agent to create an account on Verified Rentals Finder.
+
+        ### HTTP Method
+
+        POST
+
+        ### Endpoint
+
+        /api/auth/register
+
+        ### Request Body
+
+        The request must be sent in JSON format.
+
+        | Field | Type | Required |
+        | --- | --- | --- |
+        | fullName | String | Yes |
+        | email | String | Yes |
+        | phone | String | Yes |
+        | password | String | Yes |
+
+        ### Validation Rules
+
+        - All fields are required.
+            
+        - Password must contain at least 8 characters.
+            
+        - Email must not already exist in the database.
+            
+
+        ### Successful Response
+
+        201 Created
+
+        Returns a success message and the newly created user's information.
+
+        ### Possible Error Responses
+
+        - 400 Bad Request — Required fields are missing or password is too short.
+            
+        - 409 Conflict — An account with the email already exists.
+            
+        - 500 Internal Server Error — An unexpected server error occurred.
+            
+
+        ### Authentication
+
+        Not required.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fullName:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                phone:
+                  type: string
+                  format: utc-millisec
+                password:
+                  type: string
+            example:
+              fullName: Etoro Archie
+              email: etoroarchie@verifiedrentals.com
+              phone: 08012345670
+              password: EtoroArchie@2026
+  /api/auth/login:
+    post:
+      summary: Login User
+      responses: {}
+      description: |-
+        ### Purpose
+
+        This endpoint allows an existing user to log in to their Verified Rentals Finder account.
+
+        ### HTTP Method
+
+        POST
+
+        ### Endpoint
+
+        /api/auth/login
+
+        ### Request Body
+
+        The request must be sent in JSON format.
+
+        | Field | Type | Required |
+        | --- | --- | --- |
+        | email | String | Yes |
+        | password | String | Yes |
+
+        ### Authentication
+
+        Not required.
+
+        ### Successful Response
+
+        200 OK
+
+        Returns:
+
+        - Login success message.
+            
+        - JWT authentication token.
+            
+        - User ID.
+            
+        - Full name.
+            
+        - Email.
+            
+        - Phone number.
+            
+        - User role.
+            
+
+        ### Possible Error Responses
+
+        - 400 Bad Request — Email or password is missing.
+            
+        - 401 Unauthorized — Email or password is incorrect.
+            
+        - 500 Internal Server Error — An unexpected server error occurred.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+            example:
+              email: zionnedet@verifiedrentals.com
+              password: ZionnEdet@2026
+  /api/dashboard:
+    get:
+      summary: Get User Dashboard
+      responses: {}
+      security:
+        - BearerAuth: []
+      description: |-
+        ### Purpose
+
+        This endpoint allows an authenticated user to access their dashboard.
+
+        ### HTTP Method
+
+        GET
+
+        ### Endpoint
+
+        /api/dashboard
+
+        ### Authentication
+
+        Required.
+
+        The request must include a valid JWT token using Bearer Token authentication.
+
+        To do this, copy the JWT token generated during login, click authorization (The third tab under the URL request), find and click on Bearer token and paste the JWT token where provided.
+
+        ### Request Body
+
+        None required.
+
+        ### Successful Response
+
+        200 OK
+
+        Returns:
+
+        - A welcome message.
+            
+        - Authenticated user's information, including user ID and role.
+            
+
+        ### Possible Error Responses
+
+        - 401 Unauthorized — No authentication token provided.
+            
+        - 401 Unauthorized — Token is invalid or expired.
+  /api/admin/dashboard:
+    get:
+      summary: Get Admin Dashboard
+      responses: {}
+      security:
+        - BearerAuth: []
+      description: |-
+        ### Purpose
+
+        This endpoint allows authorised administrators to access the Verified Rentals Finder admin dashboard.
+
+        ### HTTP Method
+
+        GET
+
+        ### Endpoint
+
+        /api/admin/dashboard
+
+        ### Authentication
+
+        Required.
+
+        A valid JWT authentication token must be provided using Bearer Token authentication.
+
+        ### Authorization
+
+        Admin role only.
+
+        Users with other roles, such as landlords and agents, are not permitted to access this endpoint.
+
+        ### Request Body
+
+        None required.
+
+        ### Successful Response
+
+        200 OK
+
+        Returns:
+
+        - Welcome message.
+            
+        - Authenticated administrator's information.
+            
+
+        ### Possible Error Responses
+
+        - 401 Unauthorized — No authentication token provided.
+            
+        - 401 Unauthorized — Token is invalid or expired.
+            
+        - 403 Forbidden — Authenticated user does not have administrator permissions.
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
