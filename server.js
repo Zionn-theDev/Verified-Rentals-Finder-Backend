@@ -31,6 +31,8 @@ app.get("/", (req, res) => {
 
 // Start server after connecting to MongoDB
 const startServer = async () => {
+    console.log("MONGO_URI available:", Boolean(process.env.MONGO_URI));
+
     await connectDB();
 
     app.listen(PORT, () => {
