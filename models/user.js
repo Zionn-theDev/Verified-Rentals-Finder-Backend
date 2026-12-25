@@ -10,12 +10,18 @@ const userSchema = new mongoose.Schema(
         },
 
         email: {
-            type: String,
-            required: true,
-            unique: true,
-            lowercase: true,
-            trim: true
-        },
+    type: String,
+    required: true,
+    unique: true,
+    lowercase: true,
+    trim: true,
+
+    // Validate email format
+    match: [
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        "Please provide a valid email address."
+    ]
+},
 
         phone: {
             type: String,

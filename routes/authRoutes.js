@@ -2,14 +2,17 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken")
 const User = require("../models/user");
-
+console.log("USER MODEL LOADED FROM:", require.resolve("../models/user"));
+console.log("EMAIL VALIDATION RULE:", User.schema.path("email").options.match);
 const router = express.Router();
 
 // Registration route
 router.post("/register", async (req, res) => {
     try {
         // Receive registration information
-        const { fullName, email, phone, password } = req.body;
+const { fullName, email, phone, password } = req.body;
+
+console.log("Registration email received:", email);
 
         // Check that all required fields are provided
         if (!fullName || !email || !phone || !password) {
@@ -47,6 +50,17 @@ router.post("/register", async (req, res) => {
             password: hashedPassword
         });
 
+        // Validate the new user before saving
+const validationError = newUser.validateSync();
+
+if (validationError) {
+    return res.status(400).json({
+        message: "Invalid registration details.",
+        errors: Object.values(validationError.errors).map(
+            err => err.message
+        )
+    });
+}
         // Save the user in MongoDB
         await newUser.save();
 
@@ -63,12 +77,21 @@ router.post("/register", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Registration error:", error);
+    console.error("Registration error:", error);
 
-        res.status(500).json({
-            message: "Something went wrong during registration."
+    if (error.name === "ValidationError") {
+        return res.status(400).json({
+            message: "Invalid registration details.",
+            errors: Object.values(error.errors).map(
+                err => err.message
+            )
         });
     }
+
+    res.status(500).json({
+        message: "Something went wrong during registration."
+    });
+}
 });
 // Login route
 router.post("/login", async (req, res) => {
