@@ -51,7 +51,7 @@ console.log("Registration email received:", email);
         });
 
         // Validate the new user before saving
-const validationError = newUser.validateSync();
+const validationError = newUser.validate();
 
 if (validationError) {
     return res.status(400).json({

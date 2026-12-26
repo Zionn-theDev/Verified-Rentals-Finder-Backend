@@ -12,6 +12,8 @@ const authRoutes = require("./routes/authRoutes");
 
 const protectedRoutes = require("./routes/protectedRoutes");
 
+const propertyRoutes = require("./routes/propertyRoutes");
+
 const PORT = process.env.PORT || 5000;
 
 // Middleware
@@ -23,6 +25,9 @@ app.use("/api/auth", authRoutes);
 
 // Protected routes
 app.use("/api", protectedRoutes);
+
+// Property routes
+app.use("/api/properties", propertyRoutes);
 
 // GET endpoint
 app.get("/", (req, res) => {
