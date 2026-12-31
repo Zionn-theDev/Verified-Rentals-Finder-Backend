@@ -51,7 +51,7 @@ console.log("Registration email received:", email);
         });
 
         // Validate the new user before saving
-const validationError = newUser.validate();
+const validationError = newUser.validateSync();
 
 if (validationError) {
     return res.status(400).json({
@@ -79,14 +79,14 @@ if (validationError) {
     } catch (error) {
     console.error("Registration error:", error);
 
-    if (error.name === "ValidationError") {
-        return res.status(400).json({
-            message: "Invalid registration details.",
-            errors: Object.values(error.errors).map(
-                err => err.message
-            )
-        });
-    }
+    if (error.name === "ValidationError" && error.errors) {
+    return res.status(400).json({
+        message: "Invalid registration details.",
+        errors: Object.values(error.errors).map(
+            err => err.message
+        )
+    });
+}
 
     res.status(500).json({
         message: "Something went wrong during registration."
